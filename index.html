@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generator Data</title>
+
+<style>
+body {
+  background: #0f172a;
+  font-family: Arial;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+input {
+  width: 250px;
+  padding: 8px;
+  margin: 5px 0;
+  border-radius: 6px;
+  border: none;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #22c55e;
+  color: white;
+  cursor: pointer;
+}
+
+.copy-btn {
+  background: #3b82f6;
+}
+
+.card {
+  background: #1e293b;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  width: 300px;
+  white-space: pre-line;
+}
+
+.divider {
+  border-top: 1px solid #334155;
+  margin: 10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<h3>Input Data</h3>
+
+<input type="number" id="depo" placeholder="Deposit (contoh: 50)">
+<input type="date" id="tanggal">
+<input type="text" id="uid" placeholder="UID">
+<input type="text" id="team" placeholder="Team">
+
+<button onclick="generate()">Generate</button>
+<button class="copy-btn" onclick="copyText()">Copy</button>
+
+<div class="card" id="hasil" style="display:none;"></div>
+
+<script>
+let hasilText = "";
+
+// UID TEAM otomatis
+const UID_TEAM_DEFAULT = "041892705338";
+
+function formatRupiah(angka){
+  return "Rp" + parseInt(angka).toLocaleString("id-ID") + ".000";
+}
+
+function formatTanggal(tgl){
+  const bulan = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  let d = new Date(tgl);
+  return d.getDate() + " " + bulan[d.getMonth()] + " " + d.getFullYear();
+}
+
+function generate(){
+  let depo = document.getElementById("depo").value;
+  let tanggal = document.getElementById("tanggal").value;
+  let uid = document.getElementById("uid").value;
+  let team = document.getElementById("team").value;
+
+  hasilText = `━━━━━━━━━━━━━━━━━━
+✨ DATA PENGISIAN ULANG ✨
+━━━━━━━━━━━━━━━━━━
+💰 Deposit : ${formatRupiah(depo)}
+📅 Tanggal : ${formatTanggal(tanggal)}
+🆔 UID : ${uid}
+━━━━━━━━━━━━━━━━━━
+👥 Team : ${team}
+🔢 UID Team : ${UID_TEAM_DEFAULT}
+━━━━━━━━━━━━━━━━━━`;
+
+  document.getElementById("hasil").style.display = "block";
+  document.getElementById("hasil").innerText = hasilText;
+}
+
+function copyText(){
+  if(!hasilText){
+    alert("Generate dulu datanya!");
+    return;
+  }
+
+  navigator.clipboard.writeText(hasilText);
+  alert("Berhasil di-copy!");
+}
+</script>
+
+</body>
+  </html>
